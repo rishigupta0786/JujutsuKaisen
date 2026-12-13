@@ -1,20 +1,20 @@
-"use client"
-import Navbar from "@/components/navbar";
+import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const queryClient = new QueryClient();
+export const metadata: Metadata = {
+  title: { default: "Jujutsu Kaisen Archive", template: "%s · Jujutsu Kaisen Archive" },
+  description: "Every sorcerer and cursed spirit from Jujutsu Kaisen, in one place.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html className="dark">
+    <html lang="en">
       <body>
-        <QueryClientProvider client={queryClient}>
-          <main className="h-screen px-4 flex flex-col gap-4">
-            <Navbar/>
-            {children}
-          </main>
-        </QueryClientProvider>
+        <div className="bg-grain" aria-hidden />
+        <Navbar />
+        <main className="relative">{children}</main>
       </body>
     </html>
-  )
+  );
 }
